@@ -12,8 +12,7 @@ namespace Booking.Web.Extensions
                 var serviceProvider = scope.ServiceProvider;
                 var db = serviceProvider.GetRequiredService<ApplicationDbContext>();
 
-               // db.Database.EnsureDeleted();
-                //(db.Database.Migrate();
+                await db.Database.MigrateAsync();
 
                 //dotnet user-secrets set "AdminPW" "Abc123!"
                 var config = serviceProvider.GetRequiredService<IConfiguration>();
