@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Booking is a gym class booking project built with ASP.NET Core MVC.">
+    <meta name="description" content="Try a browser-only demo of a gym class booking project.">
     <title>Booking — Gym class booking</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="demo.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -14,8 +15,8 @@
         <span>Booking</span>
       </a>
       <nav aria-label="Main navigation">
+        <a href="#classes">Classes</a>
         <a href="#about">About</a>
-        <a href="#features">Features</a>
         <a class="nav-link" href="https://github.com/JonnyWDeveloper/Booking">View source</a>
       </nav>
     </header>
@@ -25,8 +26,8 @@
         <div class="hero-copy">
           <p class="eyebrow">GYM CLASS BOOKING</p>
           <h1 id="hero-title">Make room for your next <span>strong day.</span></h1>
-          <p class="intro">A gym class booking project for discovering sessions and keeping your training plans moving.</p>
-          <a class="button" href="https://github.com/JonnyWDeveloper/Booking">Explore the project <span aria-hidden="true">↗</span></a>
+          <p class="intro">Explore a sample schedule and try booking a class, right here in your browser.</p>
+          <a class="button" href="#classes">Explore classes <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
@@ -36,40 +37,55 @@
         </div>
       </section>
 
-      <section class="about section" id="about" aria-labelledby="about-title">
-        <div>
-          <p class="eyebrow">THE PROJECT</p>
-          <h2 id="about-title">A better rhythm, one class at a time.</h2>
+      <section class="classes section" id="classes" aria-labelledby="classes-title">
+        <div class="schedule-heading">
+          <div>
+            <p class="eyebrow">YOUR SAMPLE SCHEDULE</p>
+            <h2 id="classes-title">Find your next class.</h2>
+          </div>
+          <label class="filter">
+            <input id="booked-only" type="checkbox" disabled>
+            Show my bookings only
+          </label>
         </div>
-        <p class="section-copy">Booking is an ASP.NET Core MVC application for gym classes. It brings class schedules and member reservations together in one place, using a layered architecture.</p>
+        <p class="demo-note"><strong>Demo only:</strong> These recurring classes are examples, not real sessions. Your selections are saved only in this browser on this device and do not reserve a place.</p>
+        <p id="booking-status" class="booking-status" role="status" aria-live="polite"></p>
+        <noscript><p class="error">Enable JavaScript to try the booking demo.</p></noscript>
+        <div class="class-grid" id="class-list">
+          <article class="class-card" data-class-id="strength">
+            <p class="class-day">MONDAY · 7:00 AM</p>
+            <h3>Strength</h3>
+            <p class="class-description">Build strength with a full-body workout.</p>
+            <div class="class-meta"><span>45 minutes</span><span>All levels</span></div>
+            <button type="button" class="booking-button" disabled>Book demo class</button>
+          </article>
+          <article class="class-card" data-class-id="yoga">
+            <p class="class-day">TUESDAY · 6:00 PM</p>
+            <h3>Yoga Flow</h3>
+            <p class="class-description">Move, stretch and unwind at your own pace.</p>
+            <div class="class-meta"><span>55 minutes</span><span>All levels</span></div>
+            <button type="button" class="booking-button" disabled>Book demo class</button>
+          </article>
+          <article class="class-card" data-class-id="cycling">
+            <p class="class-day">THURSDAY · 5:30 PM</p>
+            <h3>Indoor Cycling</h3>
+            <p class="class-description">Ride through an energetic cardio session.</p>
+            <div class="class-meta"><span>45 minutes</span><span>All levels</span></div>
+            <button type="button" class="booking-button" disabled>Book demo class</button>
+          </article>
+          <article class="class-card" data-class-id="mobility">
+            <p class="class-day">SATURDAY · 10:00 AM</p>
+            <h3>Mobility</h3>
+            <p class="class-description">Make time for movement and recovery.</p>
+            <div class="class-meta"><span>40 minutes</span><span>All levels</span></div>
+            <button type="button" class="booking-button" disabled>Book demo class</button>
+          </article>
+        </div>
+        <p id="empty-bookings" class="empty-bookings" hidden>You haven't booked any demo classes yet. Uncheck the filter to explore the schedule.</p>
       </section>
 
-      <section class="features section" id="features" aria-labelledby="features-title">
-        <div class="section-heading">
-          <p class="eyebrow">WHAT IT'S BUILT FOR</p>
-          <h2 id="features-title">Plan your next session.</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <span class="feature-number">01</span>
-            <h3>Find a class</h3>
-            <p>Browse gym class schedules and see the details for each session.</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-number">02</span>
-            <h3>Save your spot</h3>
-            <p>Members can reserve a session and manage their class bookings.</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-number">03</span>
-            <h3>Built in layers</h3>
-            <p>Explore a C# MVC project organized around an onion-style architecture.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="notice" aria-label="About this website">
-        <p><strong>This is a static project page.</strong> The interactive booking app runs separately; this GitHub Pages site does not process reservations.</p>
+      <section class="notice" id="about" aria-label="About this website">
+        <p><strong>About Booking.</strong> This browser-only demo is separate from the ASP.NET Core MVC application in the repository. It has no accounts, server or real reservations.</p>
         <a href="https://github.com/JonnyWDeveloper/Booking">Open the repository <span aria-hidden="true">↗</span></a>
       </section>
     </main>
