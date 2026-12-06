@@ -6,7 +6,7 @@
   <meta name="description" content="A browser-only demo of the Booking gym classes application.">
   <title>Gym Classes - Booking.Web demo</title>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="demo.js" defer></script>
 </head>
 <body>
@@ -40,8 +40,14 @@
     <noscript><div class="alert alert-danger">Enable JavaScript to use this demo.</div></noscript>
 
     <section id="list-view" aria-labelledby="list-title">
-      <h1 id="list-title">Gym Classes</h1>
-      <p><button id="create" type="button" class="btn btn-dark" disabled>Create New</button></p>
+      <div class="classes-heading">
+        <div>
+          <p class="classes-eyebrow">YOUR SCHEDULE</p>
+          <h1 id="list-title">Gym Classes</h1>
+          <p class="classes-subtitle">Explore and manage your classes.</p>
+        </div>
+        <button id="create" type="button" class="create-class" disabled><span aria-hidden="true">+</span> Create new class</button>
+      </div>
       <div class="form-check mb-3">
         <input id="show-history" class="form-check-input" type="checkbox" disabled>
         <label class="form-check-label" for="show-history">Show History</label>
